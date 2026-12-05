@@ -36,3 +36,10 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Secrets & Environment ###
+k8s/secret.yml
+k8s/secret.yaml
+.env
+*.pem
+*.key
