@@ -22,6 +22,7 @@ target/
 .sts4-cache
 .idea/sonarlint/
 .idea/sonarlint/*
+.idea/sonarlint/**
 
 ### NetBeans ###
 /nbproject/private/
