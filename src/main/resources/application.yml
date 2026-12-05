@@ -5,8 +5,14 @@ spring:
   profiles:
     active: dev
 
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
+      - org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
+
   # название топика для Kafka, в который будут публиковаться обновления курсов валют - currency-rate-updates-topic
   kafka:
+    enabled: ${KAFKA_ENABLED:false}
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}  # Измените на 29092, если на 9092 будет ошибка подключения
     topic:
       currency-updates: currency-rate-updates-topic
@@ -32,6 +38,11 @@ spring:
 #    fetch-registry: true
 
 management:
+  health:
+    rabbit:
+      enabled: false
+    kafka:
+      enabled: false
   endpoints:
     web:
       exposure:

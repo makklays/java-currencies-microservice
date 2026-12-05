@@ -7,6 +7,7 @@ import com.techmatrix18.repository.CurrencyCqrsReadRepository;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.kafka.core.reactive.ReactiveKafkaConsumerTemplate;
@@ -26,6 +27,7 @@ import java.time.LocalDateTime;
  */
 
 @Component
+@ConditionalOnProperty(name = "spring.kafka.enabled", havingValue = "true", matchIfMissing = false)
 public class CurrencyEventConsumer {
 
     private static final Logger log = LoggerFactory.getLogger(CurrencyEventConsumer.class);

@@ -25,6 +25,8 @@ spec:
           ports:
             - containerPort: 8092
           env:
+            - name: JAVA_TOOL_OPTIONS
+              value: "-Xmx450m -Xms128m"
             - name: SPRING_PROFILES_ACTIVE
               value: "k8s"
             - name: DB_HOST
@@ -45,10 +47,10 @@ spec:
                   key: DB_PASSWORD
           resources:
             requests:
-              memory: "320Mi"
+              memory: "384Mi"
               cpu: "200m"
             limits:
-              memory: "640Mi"
+              memory: "768Mi"
               cpu: "500m"
           startupProbe:
             httpGet:
