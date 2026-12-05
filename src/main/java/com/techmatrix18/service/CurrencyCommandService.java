@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
+import io.r2dbc.postgresql.codec.Json;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -97,7 +98,7 @@ public class CurrencyCommandService {
 
                                 // Сериализуем сущность Currency в JSONB payload
                                 String jsonPayload = objectMapper.writeValueAsString(savedCurrency);
-                                outbox.setPayload(jsonPayload);
+                                outbox.setPayload(Json.of(jsonPayload));
 
                                 return outbox;
                             })
@@ -108,6 +109,7 @@ public class CurrencyCommandService {
                     .flatMap(completedIdempotency -> {
                         completedIdempotency.setStatus("COMPLETED");
                         completedIdempotency.setResponseBody("{\"status\":\"SUCCESS\"}");
+                        completedIdempotency.setNewEntry(false); // <-- добавляю эту строчку, чтобы R2DBC сделал UPDATE!
                         return idempotencyRepo.save(completedIdempotency);
                     })
                     .doOnSuccess(v -> log.info("[Correlation-ID: {}] Сервис записи: Курс сохранен, Outbox записан, транзакция успешно завершена.", correlationId))

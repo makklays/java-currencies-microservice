@@ -52,7 +52,7 @@ public class CurrencyOutboxWorker {
             .flatMap(event -> {
                 log.info("Outbox Воркер: Обнаружено необработанное событие {}. Отправка в Kafka...", event.getId());
 
-                return deserializePayload(event.getPayload())
+                return deserializePayload(event.getPayload().asString())
                     .flatMap(currencyEntity ->
                         // Отправляем в Kafka, используя код валюты в качестве ключа
                         kafkaProducerTemplate.send(topicName, currencyEntity.getCc(), currencyEntity)

@@ -5,6 +5,7 @@ import org.springframework.data.annotation.Transient;
 import org.springframework.data.domain.Persistable;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
+import io.r2dbc.postgresql.codec.Json;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
@@ -36,7 +37,7 @@ public class OutboxEvent implements Persistable<UUID> {
     private String eventType;
 
     @Column("payload")
-    private String payload; // Строка JSONB для хранения тела события
+    private Json payload; // Строка JSONB для хранения тела события
 
     @Column("created_at")
     private LocalDateTime createdAt;
@@ -66,8 +67,8 @@ public class OutboxEvent implements Persistable<UUID> {
     public String getEventType() { return eventType; }
     public void setEventType(String eventType) { this.eventType = eventType; }
 
-    public String getPayload() { return payload; }
-    public void setPayload(String payload) { this.payload = payload; }
+    public Json getPayload() { return payload; }
+    public void setPayload(Json payload) { this.payload = payload; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
