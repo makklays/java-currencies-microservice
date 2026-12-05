@@ -14,6 +14,7 @@ import reactor.core.publisher.Mono;
  * @version 0.0.1
  * @since 11.06.2026
  */
+
 @Service
 public class CurrencyQueryService {
     private final CurrencyCqrsReadRepository currencyCqrsReadRepo;

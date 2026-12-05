@@ -1,6 +1,7 @@
 package com.techmatrix18.controller;
 
 import com.techmatrix18.model.CurrencyCqrsRead;
+import com.techmatrix18.scheduler.ECBService;
 import com.techmatrix18.service.CurrencyCommandService;
 import com.techmatrix18.service.CurrencyQueryService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -35,6 +36,7 @@ import java.util.Map;
  * @version 0.0.1
  * @since 05.07.2026
  */
+
 @RestController
 @RequestMapping(path = "/api/v1/currencies", produces = "application/json")
 @CrossOrigin(origins = "*")
@@ -44,11 +46,14 @@ public class CurrencyController {
     private static final Logger log = LoggerFactory.getLogger(CurrencyController.class);
     private final CurrencyCommandService currencyCommandService;
     private final CurrencyQueryService currencyQueryService;
+    private final ECBService ecbService;
 
     public CurrencyController(CurrencyCommandService currencyCommandService,
-                              CurrencyQueryService currencyQueryService) {
+                              CurrencyQueryService currencyQueryService,
+                              ECBService ecbService) {
         this.currencyCommandService = currencyCommandService;
         this.currencyQueryService = currencyQueryService;
+        this.ecbService = ecbService;
     }
 
     @Operation(summary = "Проверка связи", description = "Тестовый эндпоинт для проверки реактивного окружения")
@@ -134,6 +139,19 @@ public class CurrencyController {
                 log.error("[Correlation-ID: {}] Ошибка выполнения команды обновления курса: {}", correlationId, e.getMessage());
                 return Mono.just(ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build());
             });
+    }
+
+    @Operation(summary = "Синхронизация курсов с ЕЦБ", description = "Принудительно загружает актуальные курсы валют от Европейского центрального банка")
+    @PostMapping("/sync/ecb")
+    public Mono<ResponseEntity<Map<String, Object>>> syncEcb() {
+        return ecbService.syncRates()
+                .map(count -> ResponseEntity.ok(Map.of("status", "SUCCESS", "syncedCount", count)));
+    }
+
+    @Operation(summary = "Получить все актуальные курсы валют", description = "Возвращает полный список всех валют из CQRS read-модели")
+    @GetMapping
+    public Flux<CurrencyCqrsRead> getAllCurrencies() {
+        return currencyQueryService.findAll();
     }
 }
 

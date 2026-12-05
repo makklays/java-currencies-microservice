@@ -1,3 +1,13 @@
 
---
+------------
+cd ~/IdeaProjects/java-currencies-microservice
+eval $(minikube docker-env)
+docker build -t makklays/currencies-service:latest .
+kubectl apply -f k8s/secret.yml
+kubectl apply -f k8s/deployment.yml
+kubectl apply -f k8s/service.yml
+kubectl get pods -w
+
+------------
+
 

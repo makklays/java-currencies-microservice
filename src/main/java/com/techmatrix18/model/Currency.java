@@ -18,6 +18,7 @@ import java.time.LocalDateTime;
  * @version 0.0.1
  * @since 10.06.2026
  */
+
 @Table(name = "currencies")
 public class Currency {
 

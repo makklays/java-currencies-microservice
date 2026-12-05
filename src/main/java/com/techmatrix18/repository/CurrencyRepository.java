@@ -14,6 +14,7 @@ import reactor.core.publisher.Mono;
  * @version 0.0.1
  * @since 10.06.2026
  */
+
 @Repository
 public interface CurrencyRepository extends ReactiveCrudRepository<Currency, Long> {
 

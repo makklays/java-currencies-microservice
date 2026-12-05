@@ -24,6 +24,7 @@ import java.time.LocalDateTime;
  * @version 0.0.1
  * @since 05.07.2026
  */
+
 @Component
 public class CurrencyEventConsumer {
 

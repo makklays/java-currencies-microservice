@@ -1,0 +1,65 @@
+
+apiVersion: apps/v1
+
+kind: Deployment
+
+metadata:
+  name: currencies-service
+  labels:
+    app: currencies-service
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: currencies-service
+  template:
+    metadata:
+      labels:
+        app: currencies-service
+    spec:
+      containers:
+        - name: currencies-service
+          image: makklays/currencies-service:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8081
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "k8s"
+            - name: DB_HOST
+              value: "host.minikube.internal"
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              value: "ms_currencies"
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: currencies-secret
+                  key: DB_USERNAME
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: currencies-secret
+                  key: DB_PASSWORD
+          resources:
+            requests:
+              memory: "320Mi"
+              cpu: "200m"
+            limits:
+              memory: "640Mi"
+              cpu: "500m"
+          startupProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8081
+            failureThreshold: 30
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8081
+            initialDelaySeconds: 10
+            periodSeconds: 10
+

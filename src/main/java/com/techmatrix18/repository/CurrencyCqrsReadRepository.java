@@ -15,6 +15,7 @@ import reactor.core.publisher.Mono;
  * @version 0.0.1
  * @since 11.06.2026
  */
+
 @Repository
 public interface CurrencyCqrsReadRepository extends ReactiveCrudRepository<CurrencyCqrsRead, Long> {
 

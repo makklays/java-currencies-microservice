@@ -17,6 +17,7 @@ import java.util.Objects;
  * @version 0.0.1
  * @since 05.07.2026
  */
+
 @Table(name = "currencies_idempotency")
 public class CurrenciesIdempotency implements Persistable<String> {
 

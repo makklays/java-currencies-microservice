@@ -18,6 +18,7 @@ import java.util.UUID;
  * @version 0.0.1
  * @since 05.07.2026
  */
+
 @Table(name = "outbox_events")
 public class OutboxEvent implements Persistable<UUID> {
 

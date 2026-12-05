@@ -7,20 +7,20 @@ spring:
 
   # название топика для Kafka, в который будут публиковаться обновления курсов валют - currency-rate-updates-topic
   kafka:
-    bootstrap-servers: localhost:9092  # Измените на 29092, если на 9092 будет ошибка подключения
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}  # Измените на 29092, если на 9092 будет ошибка подключения
     topic:
       currency-updates: currency-rate-updates-topic
 
   r2dbc:
-    url: r2dbc:postgresql://localhost:5432/ms_currencies
-    username: admin
-    password: admin
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:ms_currencies}
+    username: ${DB_USERNAME:admin}
+    password: ${DB_PASSWORD:admin}
 
   flyway:
     enabled: true
-    url: jdbc:postgresql://localhost:5432/ms_currencies
-    user: admin
-    password: admin
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:ms_currencies}
+    user: ${DB_USERNAME:admin}
+    password: ${DB_PASSWORD:admin}
     locations: classpath:db/migration
     baseline-on-migrate: true
 
@@ -38,7 +38,7 @@ management:
         include: "*"
 
 server:
-  port: 8081
+  port: ${SERVER_PORT:8081}
 
 # for Actuator /info
 info:

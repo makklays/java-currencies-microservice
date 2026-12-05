@@ -1,4 +1,4 @@
-package com.techmatrix18.service;
+package com.techmatrix18.scheduler;
 
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -12,7 +12,8 @@ import org.springframework.web.reactive.function.client.WebClient;
  * @version 0.0.1
  * @since 25.12.2025
  */
-@Service
+
+/*@Service
 public class NBUService {
 
     private final WebClient webClient;
@@ -25,7 +26,7 @@ public class NBUService {
     // Start by scheduled
     @Scheduled(cron = "0 0 * * * *") // every an hour
     //@Scheduled(cron = "0 * * * * *") // every a minute (for testing)
-    //@Scheduled(cron = "*/30 * * * * *") // every 30 seconds (for testing)
+    //@Scheduled(cron = "* / 30 * * * * *") // every 30 seconds (for testing)
     public void fetchCurrencyRates() {
         webClient.get()
             .uri("?json") // example for NBU API
@@ -34,5 +35,5 @@ public class NBUService {
             .doOnNext(System.out::println) // here can add saving into DB
             .subscribe();
     }
-}
+}*/
 
