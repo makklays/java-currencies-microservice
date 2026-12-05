@@ -28,8 +28,8 @@ import java.util.Map;
  * Controller class for managing Currency entities using CQRS pattern.
  *
  * OpenAPI documentation is available at:
- * http://localhost:8081/webjars/swagger-ui/index.html
- * http://localhost:8081/v3/api-docs
+ * http://localhost:8092/webjars/swagger-ui/index.html
+ * http://localhost:8092/v3/api-docs
  *
  * @author Alexander Kuziv <makklays@gmail.com>
  * @company TechMatrix18

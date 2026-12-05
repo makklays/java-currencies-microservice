@@ -12,6 +12,6 @@ spec:
     app: currencies-service
   ports:
     - protocol: TCP
-      port: 8081
-      targetPort: 8081
+      port: 8092
+      targetPort: 8092
 

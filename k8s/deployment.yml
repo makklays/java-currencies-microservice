@@ -23,7 +23,7 @@ spec:
           image: makklays/currencies-service:latest
           imagePullPolicy: Never
           ports:
-            - containerPort: 8081
+            - containerPort: 8092
           env:
             - name: SPRING_PROFILES_ACTIVE
               value: "k8s"
@@ -53,13 +53,13 @@ spec:
           startupProbe:
             httpGet:
               path: /actuator/health
-              port: 8081
+              port: 8092
             failureThreshold: 30
             periodSeconds: 5
           readinessProbe:
             httpGet:
               path: /actuator/health
-              port: 8081
+              port: 8092
             initialDelaySeconds: 10
             periodSeconds: 10
 
